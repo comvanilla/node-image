@@ -1,0 +1,8 @@
+# The source of the image: version, URL and sha256. scripts/fetch-sources.sh downloads it, checks the sha256 and the
+# PGP signature of the release's SHASUMS256.txt against keys/. Renovate bumps the version; .github/workflows/build.yml
+# (job refresh) then refreshes the sha256 in the same pull request (the diff is reviewed before merge).
+
+# renovate: datasource=github-releases depName=nodejs/node extractVersion=^v(?<version>.+)$
+NODE_VERSION=26.15.0
+NODE_URL=https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.xz
+NODE_SHA256=8cca2e7a67e8e7d21ba7929638b18c5ad1c77a3229c1105b687dd1522b7c3fc6

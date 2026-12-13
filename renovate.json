@@ -1,0 +1,31 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "docker:pinDigests",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "automerge": false,
+  "dependencyDashboard": true,
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Released sources in sources.lock; build.yml (job refresh) refreshes the sha256",
+      "managerFilePatterns": [
+        "/^sources\\.lock$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>github-(tags|releases)) depName=(?<depName>\\S+)( extractVersion=(?<extractVersion>\\S+))?( versioning=(?<versioning>\\S+))?\\n[A-Z0-9_]+_VERSION=(?<currentValue>\\S+)"
+      ]
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Node.js: release lines that become LTS only (even major)",
+      "matchPackageNames": [
+        "nodejs/node"
+      ],
+      "allowedVersions": "/^\\d*[02468]\\.\\d+\\.\\d+$/"
+    }
+  ]
+}
